@@ -11,11 +11,11 @@ categories = ["command-line-utilities", "web-programming"]
 keywords = ["terminal", "browser", "kitty-graphics", "chromium"]
 
 [dependencies]
-cef = { version = "=156.5.0", default-features = false }
+cef = { version = "=156.7.0", default-features = false }
 # cef accepts any 156 build of its sys crate, so we pin the one it was generated from
-cef-dll-sys = { version = "=156.5.0", default-features = false }
-katui = { version = "0.5.0", default-features = false, features = ["gamepad"] }
-thiserror = "2"
+cef-dll-sys = { version = "=156.7.0", default-features = false }
+katui = { version = "0.6.1", default-features = false, features = ["gamepad"] }
+thiserror = "2.0.28"
 
 [lints.rust]
 unsafe_code = "deny"

@@ -162,9 +162,9 @@ dependencies = [
 
 [[package]]
 name = "cef"
-version = "156.5.0+156.0.28"
+version = "156.7.0+156.0.31"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "d9a6183969865454243d78ef9d316efddb07f7627d0c89381bf48cf73f741b72"
+checksum = "292ba28510070fe38679adb866cb0dc2f8b5ccced8fd29e56e561ccda98b8cfb"
 dependencies = [
  "cef-dll-sys",
  "libloading",
@@ -174,9 +174,9 @@ dependencies = [
 
 [[package]]
 name = "cef-dll-sys"
-version = "156.5.0+156.0.28"
+version = "156.7.0+156.0.31"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "cd128040b848a5e22cfc528cfcb6d74af251e45620b1ac9770eeba64a8c3ec60"
+checksum = "bdb47aa0db7e12990e90e37f5295ca7ec54446b35142ee8399442b53b9014f56"
 dependencies = [
  "anyhow",
  "cc",
@@ -608,6 +608,19 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "2304e00983f87ffb38b55b444b5e3b60a884b5d30c0fca7d82fe33449bbe55ea"
 
 [[package]]
+name = "hidapi"
+version = "2.6.7"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "818c0e1d27887aaf76fe737042e27a66b796a7b099e6d2e1a72d106c2dff3fa6"
+dependencies = [
+ "cc",
+ "cfg-if",
+ "libc",
+ "pkg-config",
+ "windows-sys 0.61.2",
+]
+
+[[package]]
 name = "http"
 version = "1.5.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -805,9 +818,9 @@ dependencies = [
 
 [[package]]
 name = "katui"
-version = "0.5.0"
+version = "0.6.1"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "fa45d93887cb17b9f41251bb7d14a1fd2c9e004408fc448222cf72834695eb67"
+checksum = "ce0df63fbdcec4abbf918ef3b04368552918002710e4c555925cd9ef8301b03f"
 dependencies = [
  "katui-game",
  "katui-present",
@@ -818,9 +831,9 @@ dependencies = [
 
 [[package]]
 name = "katui-draw"
-version = "0.5.0"
+version = "0.6.1"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "2ca143b0c2d04ff85c042daeeef709dc2f4b2cd69c8bdcff415e056994ee51cb"
+checksum = "7a0c0c61e79e39402dc0c394e20dbbcdb6f1c56d0e17eb16e4a6fe535ba8c906"
 dependencies = [
  "cosmic-text",
  "katui-scene",
@@ -830,9 +843,9 @@ dependencies = [
 
 [[package]]
 name = "katui-game"
-version = "0.5.0"
+version = "0.6.1"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "d9cd837f32bf9de3ce4842c8f0a95d5b3878bc814dc6ac077f1200db4cd504b5"
+checksum = "eeeb882e1920d2985e4bc6d64be40cb61a5b4debbfd7c8483652ed014a6730fb"
 dependencies = [
  "katui-draw",
  "katui-present",
@@ -843,9 +856,9 @@ dependencies = [
 
 [[package]]
 name = "katui-present"
-version = "0.5.0"
+version = "0.6.1"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "d46a3bfc74a34374f68e76840f760cda9dd60739d4bfb170546e2e37fbd0825f"
+checksum = "7123962015e2984092186fcaaf6f6cb88f03c71af0d9b1156e521bbb9e9311ed"
 dependencies = [
  "katui-proto",
  "katui-scene",
@@ -853,9 +866,9 @@ dependencies = [
 
 [[package]]
 name = "katui-proto"
-version = "0.5.0"
+version = "0.6.1"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "ba12dfeeb4ad482d8d8d9923ef97a121ca7f66c5e7d8236ce856caec6b17b2e4"
+checksum = "a9d6f3bb3f9c499f3213214dc0b6c2200edf4829a44715721a253030012ebc34"
 dependencies = [
  "base64 0.22.1",
  "flate2",
@@ -864,12 +877,13 @@ dependencies = [
 
 [[package]]
 name = "katui-rt"
-version = "0.5.0"
+version = "0.6.1"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "3248eba210bfaad0ad04aadcaf2da925962d155b60e9caab73cf3c595b1004f5"
+checksum = "34b899a158274bea5c95a16f9ba81c2c88b1bf06559ca70456157ec9898bc2f4"
 dependencies = [
  "crossterm_winapi",
  "gilrs",
+ "hidapi",
  "katui-present",
  "katui-proto",
  "katui-scene",
@@ -881,9 +895,9 @@ dependencies = [
 
 [[package]]
 name = "katui-scene"
-version = "0.5.0"
+version = "0.6.1"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "9bb6a0b0a2b11eda6284f6ac2cbf15c719988777b013812641ad5c1e688c10a7"
+checksum = "c1a5c3993dad39bebd548c216f0e67f72a856ac6c76a743f2d9bd4f7c97db99e"
 dependencies = [
  "unicode-segmentation",
  "unicode-width",
@@ -1494,22 +1508,23 @@ dependencies = [
 
 [[package]]
 name = "thiserror"
-version = "2.0.21"
+version = "2.0.28"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "09e52cb86a36cede5cb101bf8908837b3e4c6e5e59fe7fd85c23fb56200d189e"
+checksum = "4dc5c747d4823c24c0773989248e657999da4f3e6eba09d54d797c5f3f74dced"
 dependencies = [
  "thiserror-impl",
 ]
 
 [[package]]
 name = "thiserror-impl"
-version = "2.0.21"
+version = "2.0.28"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "fe5197923287db20a58125f0bc85c062f7f2c892de97b18c356f9efb14b28524"
+checksum = "285a655135c72c8fd80c76908cedb9aeff76faef0b3dc113efee16578a50aa0d"
 dependencies = [
  "proc-macro2",
  "quote",
  "syn 3.0.10",
+ "unicode-ident",
 ]
 
 [[package]]
